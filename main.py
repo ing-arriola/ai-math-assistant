@@ -175,10 +175,10 @@ def run_agent():
         api_key=os.getenv("GROQ_API_KEY"),
     )       
 
-    tools=[add_numbers, subtract_numbers, multiply_numbers, divide_numbers, search_wikipedia]
+    tools=[add_numbers, subtract_numbers, multiply_numbers, divide_numbers]
 
     system_prompt = """
-    You are a helpful assistant that can perform various mathematical operations and look up information. Use the tools according to the user's request and explain your reasoning clearly.
+    You are a helpful assistant that can perform various mathematical operations. Use the tools according to the user's request and explain your reasoning clearly.
     """
     print("----------------INITIAL QUESTION----------------")
     agent = create_agent(model=llm, tools=tools, system_prompt=system_prompt)
